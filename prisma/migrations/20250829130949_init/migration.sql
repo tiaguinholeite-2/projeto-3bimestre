@@ -9,3 +9,12 @@ CREATE TABLE `User` (
     UNIQUE INDEX `User_email_key`(`email`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+
+@default(autoincrement())
+name String
+price Decimal @db.Decimal(10,2)
+storeId Int
+store Store @relation(fields: [storeId], references: [id], onDelete: Cascade)
+createdAt DateTime @default(now())
+updatedAt DateTime @updatedAt
